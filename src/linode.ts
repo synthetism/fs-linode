@@ -45,9 +45,7 @@ interface LinodeFileCache {
  */
 export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
   private s3: S3Client;
-  private options: Required<
-    Omit<LinodeObjectStorageOptions, "endpoint">
-  > &
+  private options: Required<Omit<LinodeObjectStorageOptions, "endpoint">> &
     Pick<LinodeObjectStorageOptions, "endpoint">;
   private cache = new Map<string, LinodeFileCache>();
 
@@ -108,7 +106,7 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
       });
 
       const response = await this.s3.send(command);
-      
+
       if (!response.Body) {
         throw new Error(`File ${path} has no content`);
       }
@@ -129,7 +127,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
       if (awsError.name === "NoSuchKey") {
         throw new Error(`File ${path} not found`);
       }
-      throw new Error(`Failed to read file ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to read file ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -157,7 +157,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
         etag: response.ETag || "",
       });
     } catch (error) {
-      throw new Error(`Failed to write file ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to write file ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -185,7 +187,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
       if (awsError.name === "NoSuchKey" || awsError.name === "NotFound") {
         return false;
       }
-      throw new Error(`Failed to check file existence ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to check file existence ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -213,7 +217,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
       // Remove from cache
       this.cache.delete(key);
     } catch (error) {
-      throw new Error(`Failed to delete file ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to delete file ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -271,7 +277,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
       if (awsError.name === "NoSuchKey") {
         throw new Error(`File ${path} not found`);
       }
-      throw new Error(`Failed to get file stats ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to get file stats ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -327,7 +335,9 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
 
       return items;
     } catch (error) {
-      throw new Error(`Failed to list directory ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to list directory ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -372,14 +382,16 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
               Key: object.Key,
             });
             await this.s3.send(deleteCommand);
-            
+
             // Remove from cache
             this.cache.delete(object.Key);
           }
         }
       }
     } catch (error) {
-      throw new Error(`Failed to remove directory ${path}: ${(error as Error).message}`);
+      throw new Error(
+        `Failed to remove directory ${path}: ${(error as Error).message}`,
+      );
     }
   }
 
@@ -404,7 +416,7 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
    */
   private getContentType(path: string): string {
     const ext = path.split(".").pop()?.toLowerCase();
-    
+
     const contentTypes: Record<string, string> = {
       json: "application/json",
       txt: "text/plain",
@@ -447,7 +459,7 @@ export class LinodeObjectStorageFileSystem implements IAsyncFileSystem {
  * Factory function to create Linode Object Storage filesystem
  */
 export function createLinodeObjectStorageFileSystem(
-  options: LinodeObjectStorageOptions
+  options: LinodeObjectStorageOptions,
 ): LinodeObjectStorageFileSystem {
   return new LinodeObjectStorageFileSystem(options);
 }

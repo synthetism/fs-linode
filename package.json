@@ -15,6 +15,7 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
+    "demo": "tsx ./demo/linode-demo.ts",
     "dev:test": "vitest",
     "clean": "rm -rf dist",
     "prebuild": "npm run clean",
@@ -22,7 +23,6 @@
     "lint": "biome lint ./src",
     "lint:fix": "biome lint --write ./src",
     "format": "biome format --write './src'",
-    "demo": "tsx ./demo/linode-demo.ts",
     "prepublishOnly": "npm run lint:fix && npm run test && npm run build",
     "version:dev": "npm version --no-git-tag-version prerelease --preid=dev",
     "version:patch": "npm version --no-git-tag-version patch",
@@ -51,6 +51,6 @@
   "homepage": "https://synthetism.ai",
   "license": "MIT",
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.857.0"
+    "@aws-sdk/client-s3": "^3.864.0"
   }
 }

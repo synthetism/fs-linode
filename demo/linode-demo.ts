@@ -10,7 +10,7 @@ async function runLinodeDemo() {
   console.log('🔄 Testing Linode Object Storage filesystem...\n');
 
   // Load credentials from private config
-  const testConfigPath = path.join(__dirname, '../private/linode-test-access.json');
+  const testConfigPath = path.join(__dirname, '../private/linode.json');
   const credentials = JSON.parse(fs.readFileSync(testConfigPath, 'utf8'));
 
   console.log('📋 Configuration:');
